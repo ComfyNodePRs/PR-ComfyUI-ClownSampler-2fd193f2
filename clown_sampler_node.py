@@ -68,7 +68,7 @@ class ClownSamplerLoader_JK:
             }
         }
 
-    RETURN_TYPES = ("STRING", any_type, "STRING", comfy.samplers.KSampler.SCHEDULERS)
+    RETURN_TYPES = ("STRING", any_type, "STRING", any_type)
     RETURN_NAMES = ("sampler_name", "Sampler", "schedular_name", "Schedular")
     FUNCTION = "list_samplers"
     CATEGORY = "ClownNodes"
