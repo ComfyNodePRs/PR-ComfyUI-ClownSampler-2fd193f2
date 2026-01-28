@@ -1,10 +1,19 @@
 import comfy.samplers
+
+# Ensure beta57 is in the global scheduler list to avoid type mismatches with nodes that expect it
+if hasattr(comfy.samplers.KSampler, "SCHEDULERS"):
+    if "beta57" not in comfy.samplers.KSampler.SCHEDULERS:
+        # We append it to the actual list object so all nodes using it see the change
+        comfy.samplers.KSampler.SCHEDULERS.append("beta57")
+
 from typing import Any, Tuple
 
 class AnyType(str):
     """A special class that is always equal in not equal comparisons."""
     def __ne__(self, __value: object) -> bool:
         return False
+    def __eq__(self, __value: object) -> bool:
+        return True
 
 any_type = AnyType("*")
 
@@ -68,8 +77,8 @@ class ClownSamplerLoader_JK:
             }
         }
 
-    RETURN_TYPES = ("STRING", any_type, "STRING", any_type)
-    RETURN_NAMES = ("sampler_name", "Sampler", "schedular_name", "Schedular")
+    RETURN_TYPES = ("STRING", "*", "STRING", "*")
+    RETURN_NAMES = ("sampler_name", "Sampler", "scheduler_name", "Scheduler")
     FUNCTION = "list_samplers"
     CATEGORY = "ClownNodes"
     DESCRIPTION = "Sampler and scheduler selection with name output. Supports RES4LYF samplers via 'clownsampler' input."
